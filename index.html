@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#14472a" />
+  <title>Crocheteca · La app de croché para tejer sin estrés</title>
+  <meta name="description" content="100 patrones paso a paso con contador de vueltas, modo voz en español, 21 rituales de calma, calculadora de costos y 30 patrones express de 20 minutos." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Crocheteca · La app de croché para tejer sin estrés" />
+  <meta property="og:description" content="100 patrones guiados con contador de vueltas, modo voz en español y 3 bonos incluidos para relajarte tejiendo desde tu celular." />
+  <meta property="og:image" content="https://nypeeh.github.io/crocheteca/og-preview.jpg" />
+  <meta property="og:image:alt" content="Portadas ilustradas en estilo gouache de Crocheteca: 100 patrones paso a paso, 21 rituales de calma, fichas de costos y 30 patrones express." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHome" type="button" aria-label="Ir al inicio de Crocheteca">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#14472a" stroke="#d9a35f" stroke-width="1.6"/>
+            <circle cx="18" cy="18" r="9.5" fill="#d9a35f" fill-opacity="0.22" stroke="#faf7f1" stroke-width="1.5"/>
+            <path d="M11 15c4.5-3 10.5-2.5 14 1.5M10 20c5-1.5 11-.8 15 2.5M15 9.5c2 5.5 2 11.5 0 17" stroke="#faf7f1" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M10 27L26 9.5c1.2-1.2 3-.2 2.2 1.2" stroke="#d9a35f" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Crocheteca</strong>
+          <small>Tejer sin estrés</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Secciones principales">
+        <button class="nav-pill active" data-tab="inicio" type="button">Inicio</button>
+        <button class="nav-pill" data-tab="patrones" type="button">100 Patrones</button>
+        <button class="nav-pill" data-tab="rituales" type="button">21 Rituales</button>
+        <button class="nav-pill" data-tab="costos" type="button">Costos</button>
+        <button class="nav-pill" data-tab="express" type="button">30 Express</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="openGlossaryTop" type="button" title="Guía de puntos básicos">
+          <span class="btn-ico" aria-hidden="true">✦</span>
+          <span class="hide-xs">Puntos</span>
+        </button>
+        <button class="ghost-btn" id="openGuideTop" type="button" title="Tour rápido de 3 pasos">
+          <span class="btn-ico" aria-hidden="true">?</span>
+          <span class="hide-sm">Guía</span>
+        </button>
+        <button class="support-pill" id="openSupportTop" type="button">
+          <span aria-hidden="true">💬</span>
+          <span>Soporte Rápido</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main" id="appMain">
+    <!-- TAB 1: INICIO -->
+    <section class="tab-view active" id="view-inicio" aria-labelledby="homeHeading">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow">App interactiva · Acceso vitalicio</span>
+          <h1 id="homeHeading">La app de croché para tejer sin estrés</h1>
+          <p class="hero-lead">Elige un patrón, marca cada paso a tu ritmo, deja que el <strong>contador</strong> lleve tus vueltas y activa el <strong>modo voz en español</strong> para tejer sin soltar la aguja.</p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="heroStartBtn" type="button">Explorar los 100 patrones</button>
+            <button class="btn-secondary" id="heroVoiceDemoBtn" type="button">🔊 Probar Modo Voz</button>
+          </div>
+          <div class="stats-strip" id="homeStatsStrip"></div>
+        </div>
+        <div class="hero-art">
+          <div class="cover-showcase">
+            <img src="assets/cover-main.jpg" alt="Portada principal de Crocheteca: La app de croché para tejer sin estrés" class="cover-main-img" />
+            <div class="floating-badge">
+              <span class="dot-live"></span>
+              <span>100 patrones + 3 bonos listos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue where you left off -->
+      <div id="continueBannerSlot"></div>
+
+      <!-- 4 Modules Library Showcase (with the 4 official Max Studio covers) -->
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Tu biblioteca completa</span>
+          <h2>Todo incluido desde hoy, sin descargar ni imprimir nada</h2>
+        </div>
+      </div>
+
+      <div class="library-grid">
+        <article class="lib-card" data-open-tab="patrones">
+          <div class="lib-cover">
+            <img src="assets/cover-main.jpg" alt="La app de croché para tejer sin estrés" loading="lazy" />
+            <span class="lib-badge">Principal · 100</span>
+          </div>
+          <div class="lib-body">
+            <h3>100 Patrones Guiados</h3>
+            <p>8 categorías por nivel y pieza con contador de vueltas, pasos marcables y modo voz en español.</p>
+            <span class="lib-link">Abrir catálogo →</span>
+          </div>
+        </article>
+
+        <article class="lib-card" data-open-tab="rituales">
+          <div class="lib-cover">
+            <img src="assets/cover-rituales.jpg" alt="21 Rituales de Calma con Aguja" loading="lazy" />
+            <span class="lib-badge gold">Bono 1 · 21 días</span>
+          </div>
+          <div class="lib-body">
+            <h3>21 Rituales de Calma</h3>
+            <p>Sesiones breves de 10 a 20 minutos con respiración guiada, postura amable y punto relajante.</p>
+            <span class="lib-link">Iniciar ritual →</span>
+          </div>
+        </article>
+
+        <article class="lib-card" data-open-tab="costos">
+          <div class="lib-cover">
+            <img src="assets/cover-costos.jpg" alt="Fichas Opcionales de Costo y Precio" loading="lazy" />
+            <span class="lib-badge gold">Bono 2 · 12 fichas</span>
+          </div>
+          <div class="lib-body">
+            <h3>Costos y Calculadora</h3>
+            <p>Calcula ovillos, extras y horas en tu moneda local + 12 fichas prácticas para organizar tu hobby.</p>
+            <span class="lib-link">Abrir calculadora →</span>
+          </div>
+        </article>
+
+        <article class="lib-card" data-open-tab="express">
+          <div class="lib-cover">
+            <img src="assets/cover-express.jpg" alt="Patrones Express de 20 Minutos" loading="lazy" />
+            <span class="lib-badge gold">Bono 3 · 30 piezas</span>
+          </div>
+          <div class="lib-body">
+            <h3>30 Patrones Express</h3>
+            <p>Piezas cortas en 6 categorías que terminas en una sola sesión para días de poca energía.</p>
+            <span class="lib-link">Ver piezas de 20 min →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick Stitches Visual Preview -->
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Sin tecnicismos complicados</span>
+          <h2>Diccionario visual de puntos básicos</h2>
+        </div>
+        <button class="text-btn" id="homeAllStitchesBtn" type="button">Ver los 12 puntos →</button>
+      </div>
+      <div class="stitch-preview-grid" id="homeStitchPreview"></div>
+    </section>
+
+    <!-- TAB 2: 100 PATRONES -->
+    <section class="tab-view" id="view-patrones" aria-labelledby="patronesHeading">
+      <div class="module-banner">
+        <img src="assets/cover-main.jpg" alt="Portada 100 Patrones" class="module-thumb" />
+        <div class="module-banner-text">
+          <span class="eyebrow">Catálogo principal · 100 patrones</span>
+          <h2 id="patronesHeading">Elige según tu nivel y tu ánimo de hoy</h2>
+          <p>Cada patrón abre su estudio con <strong>contador de vueltas</strong>, <strong>modo voz</strong> y pasos que se guardan solos en tu dispositivo.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="patternSearch" placeholder="Buscar patrón, hilo o punto (ej. manta, oso, posavasos, granny)..." autocomplete="off" />
+        </div>
+        <div class="quick-toggles">
+          <button class="chip-toggle active" data-pfilter="all" type="button">Todos (100)</button>
+          <button class="chip-toggle" data-pfilter="active" type="button">En curso</button>
+          <button class="chip-toggle" data-pfilter="fav" type="button">Favoritos</button>
+          <button class="chip-toggle" data-pfilter="done" type="button">Terminados</button>
+        </div>
+      </div>
+
+      <div class="category-pills" id="patternCategoryPills" role="tablist" aria-label="Categorías de patrones"></div>
+      <div class="results-meta" id="patternResultsMeta"></div>
+      <div class="pattern-grid" id="patternGrid"></div>
+    </section>
+
+    <!-- TAB 3: 21 RITUALES -->
+    <section class="tab-view" id="view-rituales" aria-labelledby="ritualesHeading">
+      <div class="module-banner">
+        <img src="assets/cover-rituales.jpg" alt="Portada 21 Rituales de Calma con Aguja" class="module-thumb" />
+        <div class="module-banner-text">
+          <span class="eyebrow">Bono 1 · Rutina diaria</span>
+          <h2 id="ritualesHeading">21 Rituales de Calma con Aguja</h2>
+          <p>Una pausa diaria de 10 a 20 minutos que combina respiración suave, postura cómoda y un punto sencillo para desconectar sin presión.</p>
+          <div class="progress-inline">
+            <div class="progress-track"><div class="progress-fill" id="ritualProgressFill" style="width:0%"></div></div>
+            <span id="ritualProgressLabel">0 de 21 rituales completados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-pills" id="ritualCategoryPills"></div>
+      <div class="ritual-grid" id="ritualGrid"></div>
+    </section>
+
+    <!-- TAB 4: COSTOS Y CALCULADORA -->
+    <section class="tab-view" id="view-costos" aria-labelledby="costosHeading">
+      <div class="module-banner">
+        <img src="assets/cover-costos.jpg" alt="Portada Fichas Opcionales de Costo y Precio" class="module-thumb" />
+        <div class="module-banner-text">
+          <span class="eyebrow">Bono 2 · Herramienta opcional</span>
+          <h2 id="costosHeading">Calculadora y Fichas de Costo y Precio</h2>
+          <p>Estima cuánto hilo, materiales extra y tiempo lleva cada proyecto. Úsala solo si deseas llevar las cuentas de tu hobby o planear regalos sin gastar de más.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator -->
+      <div class="calc-card" id="costCalculatorCard">
+        <div class="calc-header">
+          <div>
+            <span class="section-kicker">Calculadora interactiva</span>
+            <h3>Estima tu proyecto en segundos</h3>
+          </div>
+          <label class="currency-select">
+            <span>Moneda:</span>
+            <select id="calcCurrency">
+              <option value="USD $">USD ($)</option>
+              <option value="MXN $">MXN ($)</option>
+              <option value="COP $">COP ($)</option>
+              <option value="EUR €">EUR (€)</option>
+              <option value="ARS $">ARS ($)</option>
+              <option value="CLP $">CLP ($)</option>
+              <option value="PEN S/">PEN (S/)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <label class="field">
+              <span>Nombre de tu proyecto</span>
+              <input type="text" id="calcName" value="Manta granny de sofá" placeholder="Ej. Gorro con pompón" />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Ovillos (o fracción, ej. 0.5)</span>
+                <input type="number" id="calcSkeins" min="0" step="0.1" value="3" />
+              </label>
+              <label class="field">
+                <span>Precio por ovillo</span>
+                <input type="number" id="calcSkeinPrice" min="0" step="0.1" value="4.50" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Extras (relleno, ojos, asas, botones)</span>
+                <input type="number" id="calcExtras" min="0" step="0.1" value="2.00" />
+              </label>
+              <label class="field">
+                <span>Empaque / cinta / etiqueta</span>
+                <input type="number" id="calcPack" min="0" step="0.1" value="0.80" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Horas estimadas de tejido</span>
+                <input type="number" id="calcHours" min="0" step="0.5" value="6" />
+              </label>
+              <label class="field">
+                <span>Valor opcional por hora (0 si es regalo)</span>
+                <input type="number" id="calcHourRate" min="0" step="0.5" value="0" />
+              </label>
+            </div>
+
+            <div class="calc-presets">
+              <span>Cargar ejemplo rápido:</span>
+              <button type="button" class="mini-pill" data-preset="small">Llavero / Posavasos</button>
+              <button type="button" class="mini-pill" data-preset="amigurumi">Amigurumi</button>
+              <button type="button" class="mini-pill" data-preset="blanket">Manta</button>
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <div class="calc-total-box">
+              <span class="calc-total-label">Costo directo de materiales</span>
+              <strong id="calcMaterialsTotal">USD $16.30</strong>
+              <small id="calcFullNote">Sin valor de hora sumado (modo presupuesto de hobby o regalo)</small>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="bd-row"><span>Hilo / ovillos</span><strong id="bdYarn">USD $13.50</strong></div>
+              <div class="bd-row"><span>Materiales extra y empaque</span><strong id="bdExtras">USD $2.80</strong></div>
+              <div class="bd-row"><span>Tiempo estimado (<em id="bdHoursTxt">6 h</em>)</span><strong id="bdTime">USD $0.00</strong></div>
+              <div class="bd-row highlight"><span>Referencia total (materiales + tiempo)</span><strong id="bdGrand">USD $16.30</strong></div>
+            </div>
+
+            <div class="calc-bar" aria-label="Proporción del presupuesto">
+              <span class="bar-seg seg-yarn" id="barYarn" style="width:82%"></span>
+              <span class="bar-seg seg-extra" id="barExtra" style="width:18%"></span>
+              <span class="bar-seg seg-time" id="barTime" style="width:0%"></span>
+            </div>
+            <div class="bar-legend">
+              <span><i class="dot yarn"></i> Hilo</span>
+              <span><i class="dot extra"></i> Extras</span>
+              <span><i class="dot time"></i> Tiempo</span>
+            </div>
+
+            <button type="button" class="btn-primary full-w" id="saveCalcBtn">Guardar este cálculo</button>
+          </div>
+        </div>
+
+        <div class="saved-calcs-wrap" id="savedCalcsWrap"></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">12 fichas prácticas</span>
+          <h3>Guías rápidas para no comprar hilo de más</h3>
+        </div>
+      </div>
+      <div class="category-pills" id="costCategoryPills"></div>
+      <div class="cost-grid" id="costGrid"></div>
+    </section>
+
+    <!-- TAB 5: 30 PATRONES EXPRESS -->
+    <section class="tab-view" id="view-express" aria-labelledby="expressHeading">
+      <div class="module-banner">
+        <img src="assets/cover-express.jpg" alt="Portada Patrones Express de 20 Minutos" class="module-thumb" />
+        <div class="module-banner-text">
+          <span class="eyebrow">Bono 3 · Rápidos y relajantes</span>
+          <h2 id="expressHeading">30 Patrones Express de 20 Minutos</h2>
+          <p>Proyectos breves que terminas en una sola sesión, pensados para días de poco tiempo o poca energía. Todos incluyen contador de vueltas y modo voz.</p>
+        </div>
+      </div>
+
+      <div class="category-pills" id="expressCategoryPills"></div>
+      <div class="pattern-grid" id="expressGrid"></div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer with Permanent Soporte Rápido -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Crocheteca</strong> · Tu espacio de croché sin estrés. Todo tu avance se guarda automáticamente en este dispositivo.
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-btn" id="openGlossaryFooter">Diccionario de puntos</button>
+        <button type="button" class="footer-btn" id="openGuideFooter">Guía rápida (3 pasos)</button>
+        <button type="button" class="footer-btn support" id="openSupportFooter">💬 Soporte Rápido</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bnav-btn active" data-tab="inicio" type="button">
+      <span class="bnav-ico" aria-hidden="true">🏡</span><span>Inicio</span>
+    </button>
+    <button class="bnav-btn" data-tab="patrones" type="button">
+      <span class="bnav-ico" aria-hidden="true">🧶</span><span>Patrones</span>
+    </button>
+    <button class="bnav-btn" data-tab="rituales" type="button">
+      <span class="bnav-ico" aria-hidden="true">🌿</span><span>Rituales</span>
+    </button>
+    <button class="bnav-btn" data-tab="costos" type="button">
+      <span class="bnav-ico" aria-hidden="true">📐</span><span>Costos</span>
+    </button>
+    <button class="bnav-btn" data-tab="express" type="button">
+      <span class="bnav-ico" aria-hidden="true">⚡</span><span>Express</span>
+    </button>
+  </nav>
+
+  <!-- PATTERN STUDIO MODAL (100 Main + 30 Express) -->
+  <div class="modal-backdrop" id="patternModal" hidden aria-hidden="true">
+    <div class="studio-sheet" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+      <div class="studio-topbar">
+        <button class="icon-circle" id="closePatternModal" type="button" aria-label="Volver al catálogo">←</button>
+        <div class="studio-top-meta">
+          <span class="studio-cat" id="studioCat"></span>
+          <strong class="studio-mini-title" id="studioMiniTitle"></strong>
+        </div>
+        <div class="studio-top-actions">
+          <button class="icon-circle" id="studioFavBtn" type="button" aria-label="Guardar en favoritos" title="Favorito">♡</button>
+          <button class="done-toggle-btn" id="studioDoneBtn" type="button">Marcar terminado</button>
+        </div>
+      </div>
+
+      <div class="studio-scroll" id="studioScroll">
+        <!-- Art + Crochet Construction Diagram -->
+        <div class="studio-hero">
+          <div class="studio-art-wrap">
+            <img id="studioArtImg" src="" alt="" />
+            <span class="studio-level-pill" id="studioLevel"></span>
+          </div>
+          <div class="studio-info-panel">
+            <h2 id="studioTitle"></h2>
+            <p class="studio-intro" id="studioIntro"></p>
+            <div class="spec-grid" id="studioSpecs"></div>
+            <div class="diagram-card" id="studioDiagramBox"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Interactive Tools: Counter + Voice Mode -->
+        <div class="studio-tools-grid">
+          <!-- Row / Round Counter -->
+          <div class="tool-card counter-card">
+            <div class="tool-head">
+              <div>
+                <span class="tool-kicker">Contador de vueltas</span>
+                <strong class="tool-sub">Se guarda solo en este patrón</strong>
+              </div>
+              <button type="button" class="mini-reset" id="counterResetBtn" title="Reiniciar contador">Reiniciar</button>
+            </div>
+            <div class="counter-controls">
+              <button type="button" class="cnt-btn minus" id="counterMinusBtn" aria-label="Restar una vuelta">−</button>
+              <div class="cnt-readout">
+                <span class="cnt-num" id="counterValue">0</span>
+                <span class="cnt-goal">de <button type="button" class="goal-edit-btn" id="counterGoalBtn" title="Cambiar meta de vueltas"><span id="counterGoal">10</span> vueltas ✎</button></span>
+              </div>
+              <button type="button" class="cnt-btn plus" id="counterPlusBtn" aria-label="Sumar una vuelta">+</button>
+            </div>
+            <div class="progress-track"><div class="progress-fill gold" id="counterProgressFill" style="width:0%"></div></div>
+          </div>
+
+          <!-- Voice Mode (Real Web Speech API in Spanish) -->
+          <div class="tool-card voice-card">
+            <div class="tool-head">
+              <div>
+                <span class="tool-kicker">Modo Voz en español</span>
+                <strong class="tool-sub" id="voiceStatusText">Listo para leer paso a paso sin soltar la aguja</strong>
+              </div>
+              <label class="speed-select" title="Velocidad de lectura">
+                <select id="voiceRateSelect" aria-label="Velocidad de voz">
+                  <option value="0.75">0.75×</option>
+                  <option value="0.9" selected>0.90×</option>
+                  <option value="1">1.0×</option>
+                  <option value="1.15">1.15×</option>
+                </select>
+              </label>
+            </div>
+            <div class="voice-controls">
+              <button type="button" class="voice-btn secondary" id="voicePrevBtn" title="Paso anterior">⏮</button>
+              <button type="button" class="voice-btn primary" id="voicePlayBtn">▶ Escuchar paso <span id="voiceStepIdx">1</span></button>
+              <button type="button" class="voice-btn secondary" id="voiceNextBtn" title="Siguiente paso">⏭</button>
+            </div>
+            <div class="voice-footer">
+              <label class="voice-check">
+                <input type="checkbox" id="voiceAutoNext" checked />
+                <span>Avanzar al siguiente paso</span>
+              </label>
+              <select id="voicePicker" class="voice-picker" aria-label="Elegir voz en español"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Materials & Stitches -->
+        <div class="studio-two-col">
+          <div class="panel-box">
+            <h3>Materiales necesarios</h3>
+            <p class="panel-hint">Toca cada elemento para tacharlo cuando ya lo tengas en tu cesta.</p>
+            <ul class="check-list" id="studioMaterials"></ul>
+          </div>
+          <div class="panel-box">
+            <h3>Puntos usados en este patrón</h3>
+            <p class="panel-hint">Toca cualquier punto para recordar cómo se teje en palabras simples.</p>
+            <div class="stitch-chips" id="studioStitches"></div>
+            <div class="calm-tip-box" id="studioCalmTip"></div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Checklist -->
+        <div class="panel-box steps-box">
+          <div class="steps-head">
+            <div>
+              <h3>Paso a paso guiado</h3>
+              <p class="panel-hint">Marca cada paso completado o pulsa 🔊 para escucharlo en voz alta.</p>
+            </div>
+            <span class="steps-badge" id="studioStepsProgress">0 / 0 pasos</span>
+          </div>
+          <ol class="steps-list" id="studioSteps"></ol>
+        </div>
+
+        <!-- Personal Notes -->
+        <div class="panel-box notes-box">
+          <h3>Tus notas personales</h3>
+          <textarea id="studioNotes" rows="3" placeholder="Anota aquí el número de aguja que usaste, la marca de hilo o un recordatorio para retomarlo mañana..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RITUAL MODAL (21 Rituales + Guided Breathing Circle) -->
+  <div class="modal-backdrop" id="ritualModal" hidden aria-hidden="true">
+    <div class="dialog-card ritual-dialog" role="dialog" aria-modal="true" aria-labelledby="ritualModalTitle">
+      <div class="dialog-head">
+        <span class="eyebrow" id="ritualModalDay"></span>
+        <button class="icon-circle" id="closeRitualModal" type="button" aria-label="Cerrar ritual">✕</button>
+      </div>
+      <div class="ritual-modal-body">
+        <div class="ritual-banner-img">
+          <img id="ritualModalImg" src="" alt="" />
+        </div>
+        <h2 id="ritualModalTitle"></h2>
+        <div class="ritual-meta-row" id="ritualModalMeta"></div>
+
+        <!-- Interactive Breathing Timer -->
+        <div class="breath-widget">
+          <div class="breath-circle" id="breathCircle">
+            <span id="breathPhase">Respira</span>
+            <strong id="breathCount">4</strong>
+          </div>
+          <div class="breath-info">
+            <h4 id="breathPatternTitle">Pausa de respiración suave</h4>
+            <p id="ritualPostureText"></p>
+            <div class="breath-actions">
+              <button type="button" class="btn-primary sm" id="breathToggleBtn">▶ Iniciar respiración guiada</button>
+              <button type="button" class="btn-secondary sm" id="ritualVoiceBtn">🔊 Escuchar ritual</button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="ritual-steps-list" id="ritualModalSteps"></ol>
+
+        <blockquote class="ritual-closing" id="ritualModalClosing"></blockquote>
+
+        <div class="ritual-footer-actions">
+          <button type="button" class="btn-primary full-w" id="ritualCompleteBtn">Marcar ritual de hoy como completado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COST SHEET MODAL -->
+  <div class="modal-backdrop" id="costModal" hidden aria-hidden="true">
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="costModalTitle">
+      <div class="dialog-head">
+        <span class="eyebrow" id="costModalCat"></span>
+        <button class="icon-circle" id="closeCostModal" type="button" aria-label="Cerrar ficha">✕</button>
+      </div>
+      <div class="cost-modal-body">
+        <img id="costModalImg" class="cost-modal-img" src="" alt="" />
+        <h2 id="costModalTitle"></h2>
+        <p id="costModalSummary"></p>
+        <div class="formula-box">
+          <span>Regla práctica</span>
+          <strong id="costModalFormula"></strong>
+        </div>
+        <div class="example-box" id="costModalExample"></div>
+        <h4>Lista rápida para aplicar</h4>
+        <ul class="plain-check-list" id="costModalChecklist"></ul>
+        <div class="calm-tip-box" id="costModalTip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STITCH GLOSSARY MODAL -->
+  <div class="modal-backdrop" id="glossaryModal" hidden aria-hidden="true">
+    <div class="dialog-card wide" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Sin tecnicismos</span>
+          <h2 id="glossaryTitle">Diccionario visual de puntos</h2>
+        </div>
+        <button class="icon-circle" id="closeGlossaryModal" type="button" aria-label="Cerrar diccionario">✕</button>
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </div>
+  </div>
+
+  <!-- MICRO-ONBOARDING 3-STEP MODAL (First-open Aha! moment in <2 min) -->
+  <div class="modal-backdrop" id="onboardingModal" hidden aria-hidden="true">
+    <div class="dialog-card onboarding-card" role="dialog" aria-modal="true" aria-labelledby="onbTitle">
+      <div class="dialog-head">
+        <span class="eyebrow" id="onbStepLabel">Paso 1 de 3 · Tu primera pausa</span>
+        <button class="icon-circle" id="skipOnboardingBtn" type="button" aria-label="Cerrar bienvenida">✕</button>
+      </div>
+      <div class="onb-dots" id="onbDots">
+        <span class="active"></span><span></span><span></span>
+      </div>
+      <div class="onb-body" id="onbBody"></div>
+      <div class="onb-footer">
+        <button type="button" class="text-btn" id="onbSkipLink">Saltar por ahora</button>
+        <div class="onb-nav-btns">
+          <button type="button" class="btn-secondary sm" id="onbPrevBtn" hidden>Anterior</button>
+          <button type="button" class="btn-primary sm" id="onbNextBtn">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOPORTE RÁPIDO MODAL (Permanent Anti-Refund Safety Net) -->
+  <div class="modal-backdrop" id="supportModal" hidden aria-hidden="true">
+    <div class="dialog-card support-dialog" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Soporte Rápido · Crocheteca</span>
+          <h2 id="supportTitle">¿Dudas con tu acceso o la app?</h2>
+        </div>
+        <button class="icon-circle" id="closeSupportModal" type="button" aria-label="Cerrar soporte">✕</button>
+      </div>
+      <div class="support-body">
+        <p class="support-welcome">Escríbenos aquí y te ayudamos rápido. Antes de buscar ayuda externa, revisa estas 3 soluciones inmediatas:</p>
+        <div class="faq-stack">
+          <details open>
+            <summary>🔊 ¿No escuchas el Modo Voz en tu celular?</summary>
+            <p>Asegúrate de quitar el modo silencio lateral en iPhone o subir el volumen multimedia en Android. Al tocar <strong>Escuchar paso</strong> por primera vez, el navegador activa la voz en español de tu dispositivo.</p>
+          </details>
+          <details>
+            <summary>📱 ¿Cómo guardar Crocheteca en la pantalla de tu celular?</summary>
+            <p>En <strong>iPhone (Safari)</strong> toca Compartir → <em>Agregar a inicio</em>. En <strong>Android (Chrome)</strong> toca los tres puntos ⋮ → <em>Agregar a la pantalla principal</em>. Así la abres con un toque como cualquier app.</p>
+          </details>
+          <details>
+            <summary>💾 ¿Se guarda mi contador de vueltas si cierro la página?</summary>
+            <p>Sí. Tus vueltas, pasos marcados, rituales completados y cálculos quedan guardados automáticamente en este navegador, sin crear cuentas ni contraseñas.</p>
+          </details>
+        </div>
+
+        <div class="support-contact-box">
+          <h4>¿Necesitas atención humana personalizada?</h4>
+          <p>Responde directamente al <strong>correo de confirmación de tu compra</strong> o copia este mensaje listo para enviárnoslo con tu duda:</p>
+          <textarea id="supportDraft" rows="3" readonly>Hola equipo de Crocheteca, tengo una consulta sobre mi acceso a la app: [escribe aquí tu duda]. ¡Gracias!</textarea>
+          <div class="support-actions">
+            <button type="button" class="btn-primary sm" id="copySupportMsgBtn">Copiar mensaje de soporte</button>
+            <span class="copy-toast" id="supportCopyToast" hidden>¡Copiado! Pégalo al responder tu correo de compra.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data-patterns.js"></script>
+  <script src="data-bonuses.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
