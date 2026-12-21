@@ -188,8 +188,8 @@
       $("continueOpenBtn").onclick = () => openPatternStudio(last.id);
     }
 
-    // Stitch preview (first 6)
-    $("homeStitchPreview").innerHTML = STITCHES.slice(0, 6).map((s) => `
+    // Stitch preview (8 core stitches including aum & pr right on Home)
+    $("homeStitchPreview").innerHTML = STITCHES.slice(0, 8).map((s) => `
       <article class="stitch-mini-card" data-stitch="${esc(s.code)}">
         <div class="stitch-code-row">
           <span class="stitch-code">${esc(s.code)}</span>
@@ -895,7 +895,7 @@
         <h3 id="onbTitle">1. Elige un patrón según tu ánimo de hoy</h3>
         <p>Tienes <strong>100 patrones paso a paso</strong> en 8 categorías + <strong>30 piezas express de 20 minutos</strong>. Nada para imprimir: todo se abre aquí y se guarda solo.</p>
         <div class="onb-demo-box" style="display:flex;align-items:center;gap:14px;">
-          <img src="assets/art/cat-principiante.jpg" alt="Principiante tranquilo" style="width:92px;height:70px;object-fit:cover;border-radius:10px;flex-shrink:0;" />
+          <img src="assets/art/p001.jpg" alt="Posavasos de punto bajo en espiral" style="width:92px;height:70px;object-fit:cover;border-radius:10px;flex-shrink:0;" />
           <div>
             <strong style="color:var(--forest);display:block;">Sugerencia para estrenar hoy:</strong>
             <span style="font-size:0.86rem;color:var(--ink-muted);">Posavasos de punto bajo en espiral · 25 min · 6 vueltas.</span>
@@ -1187,10 +1187,14 @@
     updateCalculator();
     renderSavedCalcs();
 
-    // Handle deep links (#patrones, #rituales, #costos, #express, #patron/1, #ritual/1)
+    // Handle deep links (#patrones, #rituales, #costos, #express, #patron/1, #ritual/1, #soporte, #glosario)
     const hash = location.hash.replace(/^#/, "");
     if (["inicio", "patrones", "rituales", "costos", "express"].includes(hash)) {
       switchTab(hash, false);
+    } else if (["soporte", "ayuda", "openSupportFooter"].includes(hash)) {
+      openSupportModal();
+    } else if (["glosario", "puntos"].includes(hash)) {
+      openGlossary();
     } else if (hash.startsWith("patron/")) {
       const num = hash.split("/")[1];
       switchTab("patrones", false);
